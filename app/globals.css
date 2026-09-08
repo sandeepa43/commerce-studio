@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #f3eee6;
+  --paper-raised: #faf7f2;
+  --ink: #1c1915;
+  --muted: #6f675e;
+  --line: rgba(28, 25, 21, 0.12);
+  --forest: #1f3d32;
+  --forest-deep: #152920;
+  --clay: #b85c38;
+  --clay-deep: #8d4326;
+  --sand: #e6ddd0;
+  --sage: #d5e0d4;
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-forest: var(--forest);
+  --color-forest-deep: var(--forest-deep);
+  --color-clay: var(--clay);
+  --color-clay-deep: var(--clay-deep);
+  --color-sand: var(--sand);
+  --color-sage: var(--sage);
+  --font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-newsreader), "Iowan Old Style", Palatino, Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 7rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #1f3d32;
+  color: #f3eee6;
+}
+
+:focus-visible {
+  outline: 2px solid #1f3d32;
+  outline-offset: 3px;
+}
+
+@keyframes orris-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.orris-marquee {
+  animation: orris-marquee 42s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orris-marquee {
+    animation: none;
+  }
+}
